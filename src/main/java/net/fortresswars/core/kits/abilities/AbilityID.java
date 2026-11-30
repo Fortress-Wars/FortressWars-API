@@ -76,8 +76,7 @@ public enum AbilityID {
     ENGINEER_DISPENSER("Dispenser", AbilityType.ACTIVE),
     ENGINEER_ENTRANCE_TELEPORTER("Entrance Teleporter", AbilityType.ACTIVE),
     ENGINEER_EXIT_TELEPORTER("Exit Teleporter", AbilityType.ACTIVE),
-    ENGINEER_METAL_SATCHEL("Metal Satchel", AbilityType.PASSIVE),
-    ENGINEER_METAL_SCRAPPER("Metal Scrapper", AbilityType.PASSIVE),
+    ENGINEER_METAL_SATCHEL("Metal Satchel", AbilityType.RESOURCE),
 
     // Fish
     FISH("Fish", AbilityType.ACTIVE),

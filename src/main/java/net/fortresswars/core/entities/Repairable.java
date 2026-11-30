@@ -3,33 +3,33 @@ package net.fortresswars.core.entities;
 public interface Repairable {
 
     /**
-     * Check if the block can be repaired
-     * @return true if the block can be repaired, false otherwise
+     * Check if the structure can be repaired
+     * @return true if the structure can be repaired, false otherwise
      */
     boolean canBeReRepaired();
 
     /**
-     * Repairs the block
+     * Repairs the structure
      * @param amount by which to repair
-     * @return integer new HP
+     * @return the new HP
      */
-    int repair(int amount);
+    double repair(double amount);
 
     /**
-     * Get the health of the block
-     * @return the health of the block
+     * Get the health of the structure
+     * @return the health of the structure
      */
     double getHealth();
 
     /**
-     * Get the max health of the block
-     * @return the max health of the block
+     * Get the max health of the structure
+     * @return the max health of the structure
      */
     double getMaxHealth();
 
     /**
-     * Check if the block is at max HP
-     * @return true if the block is at max HP, false otherwise
+     * Check if the structure is at max HP
+     * @return true if the structure is at max HP, false otherwise
      */
     boolean isAtMaxHP();
 }

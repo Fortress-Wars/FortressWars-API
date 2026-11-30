@@ -20,4 +20,5 @@ public enum FWHealingSource {
     DEMON_BLOOD_BOND,
     ICICLE_HEALING,
     SNOW_TRAIL_SUPPORT,
+    ENGINEER_WRENCH,
 }
