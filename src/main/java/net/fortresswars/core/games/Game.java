@@ -73,6 +73,12 @@ public interface Game extends Enableable {
 
     Duration getGameDuration();
 
+    /**
+     * Determines if the game enforces a cooldown for changing kits while in combat.
+     * @return true if the game enforces a cooldown for changing kits, false otherwise
+     */
+    boolean isKitChangeCooldownEnforced();
+
 //    void createObjectiveHolograms();
 //
 //    void updateObjectiveHolograms();
