@@ -61,7 +61,7 @@ public class FWDamageEvent extends FortressWarsCancellableEvent {
         damageAdditiveModifiers = new HashMap<>();
         damageMultiplierModifiers = new HashMap<>();
         damageTypeModifiers = new HashMap<>();
-        this.noDamageTicks = 20;
+        this.noDamageTicks = 10;
 
         this.doesDamageHitShield = entity.isBlocking() && (damageThatHitShield > 0 || minecraftCause == EntityDamageEvent.DamageCause.CUSTOM);
     }
@@ -325,7 +325,7 @@ public class FWDamageEvent extends FortressWarsCancellableEvent {
     }
 
     public void resetNoDamageTicks() {
-        this.noDamageTicks = 20;
+        this.noDamageTicks = 10;
     }
 
     public void setNoDamageTicks(int ticks) {
