@@ -289,7 +289,7 @@ public enum KitData {
     ENGINEER_WRENCH_SPEED(4, DataValidatorBuilder.create().min(0).build()),
     ENGINEER_WRENCH_DAMAGE(6, DataValidatorBuilder.create().min(0).build()),
     ENGINEER_WRENCH_REPAIR_METAL_AMOUNT(5, DataValidatorBuilder.create().integer().min(0).build()),
-    ENGINEER_WRENCH_REPAIR_AMOUNT(25, DataValidatorBuilder.create().integer().min(0).build()),
+    ENGINEER_WRENCH_REPAIR_AMOUNT(5, DataValidatorBuilder.create().integer().min(0).build()),
 
     // Fish
     FISH_FISHPLOSION_VELOCITY_MULTIPLIER(1.25, DataValidatorBuilder.create().min(0).build()),

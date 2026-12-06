@@ -1,31 +1,32 @@
 package net.fortresswars.events.kits.engineer;
 
-import net.fortresswars.core.entities.FortressWarsPlayer;
+import net.fortresswars.core.entities.FortressWarsEntity;
 import net.fortresswars.core.kits.abilities.AbilityID;
 import net.fortresswars.events.FortressWarsCancellableEvent;
-import org.bukkit.block.Block;
+import org.bukkit.Location;
 
 public class EngineerPrePlaceStructureEvent extends FortressWarsCancellableEvent {
 
-    private final FortressWarsPlayer user;
-    private final Block block;
+    private final FortressWarsEntity entity;
+    private final Location location;
     private final AbilityID abilityID;
 
-    public EngineerPrePlaceStructureEvent(FortressWarsPlayer user, Block block, AbilityID abilityID) {
-        this.user = user;
-        this.block = block;
+    public EngineerPrePlaceStructureEvent(FortressWarsEntity placer, Location location, AbilityID abilityID) {
+        this.entity = placer;
+        this.location = location;
         this.abilityID = abilityID;
     }
 
-    public FortressWarsPlayer getUser() {
-        return user;
+    public FortressWarsEntity getEntity() {
+        return entity;
     }
 
-    public Block getBlock() {
-        return block;
+    public Location getLocation() {
+        return location;
     }
 
     public AbilityID getAbilityID() {
         return abilityID;
     }
 }
+

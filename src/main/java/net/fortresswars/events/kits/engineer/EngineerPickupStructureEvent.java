@@ -5,7 +5,7 @@ import net.fortresswars.core.kits.engineer.EngineerStructure;
 
 public class EngineerPickupStructureEvent extends EngineerStructureEvent {
 
-    public EngineerPickupStructureEvent(FortressWarsEntity entity, EngineerStructure block) {
-        super(entity, block);
+    public EngineerPickupStructureEvent(FortressWarsEntity entity, EngineerStructure structure) {
+        super(entity, structure);
     }
 }

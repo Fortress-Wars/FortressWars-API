@@ -1,35 +1,16 @@
 package net.fortresswars.events.kits.engineer;
 
 import net.fortresswars.core.entities.FortressWarsPlayer;
-import net.fortresswars.core.kits.abilities.AbilityID;
+import net.fortresswars.core.kits.engineer.EngineerStructure;
 import net.fortresswars.core.kits.engineer.EngineerTeleporter;
-import net.fortresswars.events.FortressWarsCancellableEvent;
-import org.bukkit.block.Block;
 
-public class EngineerPrePlaceTeleporterBlockEvent extends FortressWarsCancellableEvent {
+public class EngineerPrePlaceTeleporterBlockEvent extends EngineerStructureEvent {
 
     private EngineerTeleporter teleporterEntrance;
     private EngineerTeleporter teleporterExit;
-    private final FortressWarsPlayer user;
-    private final Block block;
-    private final AbilityID abilityID;
 
-    public EngineerPrePlaceTeleporterBlockEvent(FortressWarsPlayer user, Block block, AbilityID abilityID) {
-        this.user = user;
-        this.block = block;
-        this.abilityID = abilityID;
-    }
-
-    public FortressWarsPlayer getUser() {
-        return user;
-    }
-
-    public Block getBlock() {
-        return block;
-    }
-
-    public AbilityID getAbilityID() {
-        return abilityID;
+    public EngineerPrePlaceTeleporterBlockEvent(FortressWarsPlayer user, EngineerStructure structure) {
+        super(user, structure);
     }
 
     public EngineerTeleporter getTeleporterEntrance() {

@@ -8,8 +8,8 @@ public class EngineerRepairStructureEvent extends EngineerStructureEvent {
     private final int repairAmount;
     private final int metalAmount;
 
-    public EngineerRepairStructureEvent(FortressWarsEntity entity, EngineerStructure block, int repairAmount, int metalAmount) {
-        super(entity, block);
+    public EngineerRepairStructureEvent(FortressWarsEntity entity, EngineerStructure structure, int repairAmount, int metalAmount) {
+        super(entity, structure);
         this.repairAmount = repairAmount;
         this.metalAmount = metalAmount;
     }
