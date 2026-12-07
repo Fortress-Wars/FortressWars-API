@@ -259,7 +259,7 @@ public enum KitData {
     DEMON_BLOOD_BOND_BREAK_DAMAGE(1, DataValidatorBuilder.create().min(0).build()),
 
     // Engineer
-    ENGINEER_SENTRY_WARMUP(200, DataValidatorBuilder.create().integer().min(0).build()),
+    ENGINEER_SENTRY_WARMUP(60, DataValidatorBuilder.create().integer().min(0).build()),
     ENGINEER_SENTRY_FIRE_RATE(60, DataValidatorBuilder.create().integer().min(1).build()),
     ENGINEER_SENTRY_FIRE_RADIUS(20, DataValidatorBuilder.create().min(0).build()),
     ENGINEER_SENTRY_LIMIT_RADIUS(16, DataValidatorBuilder.create().min(0).build()),
