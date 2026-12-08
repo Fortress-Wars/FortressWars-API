@@ -141,7 +141,11 @@ public class EntityHelper {
         final AttributeInstance ai = entity.getAttribute(Attribute.MAX_HEALTH);
         if (ai == null) return false;
         final double maxHealth = ai.getValue();
-        return entity.getHealth() <= maxHealth / 2;
+        return isCriticalHealth(entity.getHealth(), maxHealth);
+    }
+
+    public static boolean isCriticalHealth(double health, double maxHealth) {
+        return health <= maxHealth / 2;
     }
 
     /**
@@ -160,6 +164,13 @@ public class EntityHelper {
         if (entity.hasPotionEffect(PotionEffectType.WITHER)) return ChatColor.BLACK;
         if (entity.isFrozen()) return ChatColor.AQUA;
         if (isCriticalHealth(entity)) return ChatColor.RED;
+        return ChatColor.GREEN;
+    }
+
+    public static ChatColor getHealthStatusColor(Entity entity, double health, double maxHealth) {
+        if (hasVisualFire(entity)) return ChatColor.GOLD;
+        if (entity.isFrozen()) return ChatColor.AQUA;
+        if (isCriticalHealth(health, maxHealth)) return ChatColor.RED;
         return ChatColor.GREEN;
     }
 
