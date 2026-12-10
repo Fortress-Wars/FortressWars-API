@@ -1,5 +1,6 @@
 package net.fortresswars.core.kits;
 
+import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -67,7 +68,8 @@ public class KitDataContainer {
      * @param property property to request
      * @return value - double
      */
-    public double get(KitData property) {
+    public double get(@Nullable KitData property) {
+        if (property == null) return 0;
         return container.getOrDefault(property, property.getDefaultValue());
     }
 
@@ -76,7 +78,7 @@ public class KitDataContainer {
      * @param property property to request
      * @return value as an integer
      */
-    public int getInt(KitData property) {
+    public int getInt(@Nullable KitData property) {
         return (int) get(property);
     }
 
@@ -85,7 +87,7 @@ public class KitDataContainer {
      * @param property property to request
      * @return value as an integer -1
      */
-    public int getPotionLevel(KitData property) {
+    public int getPotionLevel(@Nullable KitData property) {
         return  Math.max(0, getInt(property) - 1);
     }
 
@@ -94,7 +96,7 @@ public class KitDataContainer {
      * @param property property to request
      * @return value as a float
      */
-    public float getFloat(KitData property) {
+    public float getFloat(@Nullable KitData property) {
         return (float) get(property);
     }
 
@@ -103,7 +105,7 @@ public class KitDataContainer {
      * @param property property to request
      * @return true if value is greater than 0, false otherwise
      */
-    public boolean getBoolean(KitData property) {
+    public boolean getBoolean(@Nullable KitData property) {
         return get(property) > 0;
     }
 
@@ -112,7 +114,7 @@ public class KitDataContainer {
      * @param property property to request
      * @return value of the percentage converted to a double (i.e. 80 -> 0.8)
      */
-    public double getPercentage(KitData property) {
+    public double getPercentage(@Nullable KitData property) {
         return get(property) / 100;
     }
 
@@ -121,7 +123,7 @@ public class KitDataContainer {
      * @param property property to request
      * @return value of the milliseconds
      */
-    public int getMilliseconds(KitData property) {
+    public int getMilliseconds(@Nullable KitData property) {
         return getInt(property) * 50;
     }
 
