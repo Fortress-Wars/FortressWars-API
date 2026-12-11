@@ -1,6 +1,6 @@
 package net.fortresswars.events.kits.engineer;
 
-import net.fortresswars.core.entities.FortressWarsPlayer;
+import net.fortresswars.core.entities.FortressWarsEntity;
 import net.fortresswars.core.kits.engineer.EngineerTeleporter;
 import net.fortresswars.events.FortressWarsEvent;
 import org.bukkit.Location;
@@ -8,13 +8,13 @@ import org.bukkit.Location;
 public class EngineerTeleportEvent extends FortressWarsEvent {
 
     private final EngineerTeleporter teleporter;
-    private final FortressWarsPlayer fwp;
+    private final FortressWarsEntity fwe;
     private final Location from;
     private final Location to;
 
-    public EngineerTeleportEvent(EngineerTeleporter teleporter, FortressWarsPlayer fwp, Location from, Location to) {
+    public EngineerTeleportEvent(EngineerTeleporter teleporter, FortressWarsEntity fwe, Location from, Location to) {
         this.teleporter = teleporter;
-        this.fwp = fwp;
+        this.fwe = fwe;
         this.from = from;
         this.to = to;
     }
@@ -23,8 +23,8 @@ public class EngineerTeleportEvent extends FortressWarsEvent {
         return teleporter;
     }
 
-    public FortressWarsPlayer getPlayer() {
-        return fwp;
+    public FortressWarsEntity getEntity() {
+        return fwe;
     }
 
     public Location getFrom() {

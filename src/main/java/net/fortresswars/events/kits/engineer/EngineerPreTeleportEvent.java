@@ -1,19 +1,19 @@
 package net.fortresswars.events.kits.engineer;
 
-import net.fortresswars.core.entities.FortressWarsPlayer;
+import net.fortresswars.core.entities.FortressWarsEntity;
 import net.fortresswars.core.kits.engineer.EngineerTeleporter;
 import net.fortresswars.events.FortressWarsCancellableEvent;
 
 public class EngineerPreTeleportEvent extends FortressWarsCancellableEvent {
 
     private final EngineerTeleporter entrance;
-    private final FortressWarsPlayer teleportee;
+    private final FortressWarsEntity teleportee;
 
     private EngineerTeleporter exit;
     private boolean canUserTakeTeleporter;
     private boolean hasSetExit;
 
-    public EngineerPreTeleportEvent(EngineerTeleporter entrance, FortressWarsPlayer teleportee) {
+    public EngineerPreTeleportEvent(EngineerTeleporter entrance, FortressWarsEntity teleportee) {
         this.entrance = entrance;
         this.teleportee = teleportee;
         this.canUserTakeTeleporter = false;
@@ -28,7 +28,7 @@ public class EngineerPreTeleportEvent extends FortressWarsCancellableEvent {
         return exit;
     }
 
-    public FortressWarsPlayer getTeleportee() {
+    public FortressWarsEntity getTeleportee() {
         return teleportee;
     }
 
