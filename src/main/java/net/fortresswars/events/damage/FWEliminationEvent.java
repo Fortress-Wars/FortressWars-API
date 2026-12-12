@@ -17,6 +17,7 @@ public class FWEliminationEvent extends FortressWarsEvent {
     private final String deathMessage;
     private final double distance;
     private final FWDamageEvent lastDamageEvent;
+    private int multiKills;
 
     public FWEliminationEvent(FortressWarsPlayer playerEliminated, FortressWarsPlayer killer, FWDamageEvent lastDamageEvent, String deathMessage, double distance, Set<FortressWarsPlayer> assistPlayerList) {
         this.playerEliminated = playerEliminated;
@@ -24,6 +25,7 @@ public class FWEliminationEvent extends FortressWarsEvent {
         this.distance = distance;
         this.lastDamageEvent = lastDamageEvent;
         this.deathMessage = deathMessage;
+        this.multiKills = 1;
         assistors = new HashSet<>(assistPlayerList.size());
         assistors.addAll(assistPlayerList);
         elimators = new HashSet<>(assistPlayerList.size() + 1);
@@ -77,5 +79,17 @@ public class FWEliminationEvent extends FortressWarsEvent {
 
     public boolean isSuicide() {
         return isKiller(playerEliminated);
+    }
+
+    public void addMultiKill(int multiKills) {
+        this.multiKills = Math.max(this.multiKills, multiKills);
+    }
+
+    public int getMultiKills() {
+        return multiKills;
+    }
+
+    public boolean isMultiKill() {
+        return multiKills > 1;
     }
 }
