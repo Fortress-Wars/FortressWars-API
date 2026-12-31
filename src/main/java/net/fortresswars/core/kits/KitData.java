@@ -279,6 +279,7 @@ public enum KitData {
     ENGINEER_DISPENSER_HP(75, DataValidatorBuilder.create().integer().min(0).build()),
     ENGINEER_DISPENSER_DISPENSE_METAL(10, DataValidatorBuilder.create().integer().min(0).build()),
     ENGINEER_DISPENSE_COOLDOWN_REFRESH_PERCENT(20, DataValidatorBuilder.create().range(0, 100).build()),
+    ENGINEER_TELEPORTER_ALLOW_ONLY_GROUND_PLACEMENT(true, DataValidatorBuilder.create().bool().build()),
     ENGINEER_ENTRANCE_TELEPORTER_METAL_COST(25, DataValidatorBuilder.create().integer().min(0).build()),
     ENGINEER_ENTRANCE_TELEPORTER_HP(25, DataValidatorBuilder.create().integer().min(0).build()),
     ENGINEER_ENTRANCE_TELEPORTER_CHECK_RATE(10, DataValidatorBuilder.create().integer().min(1).build()),
