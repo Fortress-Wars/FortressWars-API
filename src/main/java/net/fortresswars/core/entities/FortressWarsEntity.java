@@ -6,6 +6,7 @@ import net.fortresswars.core.managers.Enableable;
 import net.fortresswars.core.player.TeamColor;
 import net.fortresswars.core.statistics.StatisticsContainer;
 import net.fortresswars.events.entities.FWAdjustVelocityEvent;
+import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
@@ -26,6 +27,12 @@ public interface FortressWarsEntity extends Enableable, Fighter, Hackable, Zappa
     @NotNull Game getGame();
 
     @NotNull KitDataContainer getKitData();
+
+    /**
+     * Teleport the entity to a location.
+     * @param destination the destination location to teleport the entity to
+     */
+    void teleport(Location destination);
 
     /**
      * Launch the entity in a direction away from the source entity. The velocity is multiplied by the multiplier.

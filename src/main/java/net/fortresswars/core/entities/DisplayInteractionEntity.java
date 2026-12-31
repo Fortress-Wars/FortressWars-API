@@ -2,6 +2,7 @@ package net.fortresswars.core.entities;
 
 import net.fortresswars.core.data.PersistentData;
 import net.fortresswars.core.data.PersistentDataKey;
+import net.fortresswars.helpers.EntityHelper;
 import org.bukkit.Location;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.BlockData;
@@ -80,6 +81,17 @@ public class DisplayInteractionEntity {
             interaction.setResponsive(true);
             PersistentData.setProperty(interaction, PersistentDataKey.HIT,1, null);
         });
+    }
+
+    /**
+     * Teleport the interaction to the destination while preserving the display's positional offset.
+     * @param destination the interaction entity's destination
+     */
+    public boolean teleport(@NotNull Location destination) {
+        final var offset = this.display.getLocation().toVector().subtract(this.interaction.getLocation().toVector());
+        if (!EntityHelper.teleport(this.interaction, destination)) return false;
+        final var displayDestination = this.interaction.getLocation().add(offset);
+        return EntityHelper.teleport(this.display, displayDestination);
     }
 
     public void delete() {
