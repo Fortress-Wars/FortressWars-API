@@ -4,6 +4,7 @@ import net.fortresswars.core.damage.FWDamageCause;
 import net.fortresswars.core.entities.FortressWarsEntity;
 import net.fortresswars.core.entities.FortressWarsMinion;
 import net.fortresswars.core.entities.FortressWarsPlayer;
+import net.fortresswars.core.kits.engineer.EngineerStructure;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,6 +43,7 @@ public class FWDamageByEntityEvent extends FWDamageEvent {
     public static @Nullable FortressWarsPlayer getPlayerSource(FortressWarsEntity source) {
         if (source instanceof FortressWarsPlayer playerSource) return playerSource;
         if (source instanceof FortressWarsMinion minionSource) return minionSource.getOwner();
+        if (source instanceof EngineerStructure structure) return structure.getOwner();
         return null;
     }
 }
