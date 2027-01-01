@@ -4,10 +4,12 @@ import net.fortresswars.core.data.PersistentData;
 import net.fortresswars.core.data.PersistentDataKey;
 import net.fortresswars.helpers.EntityHelper;
 import org.bukkit.Location;
+import org.bukkit.Tag;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Interaction;
+import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -18,10 +20,14 @@ public class DisplayInteractionEntity {
     private final @NotNull BlockDisplay display;
     private final @NotNull Interaction interaction;
 
+    /**
+     * @throws IllegalArgumentException if the block has no collision shape and is not a pressure plate
+     */
     public DisplayInteractionEntity(@NotNull Location location, @NotNull BlockData blockData, @NotNull BlockFace facing) {
         final var alignBase = computeBaseAlignment(facing);
+        final var bounds = calculateInteractionBounds(blockData, location, alignBase);
         this.display = createDisplay(location, blockData, alignBase);
-        this.interaction = createInteractionEntity(location, alignBase);
+        this.interaction = createInteractionEntity(location, bounds);
     }
 
     private Quaternionf computeBaseAlignment(@NotNull BlockFace blockFace) {
@@ -54,33 +60,47 @@ public class DisplayInteractionEntity {
     }
 
     /**
-     * Create a new Interaction entity to represent the engineer structure. This entity will be used for interaction and collision detection.
-     * @param alignBase The base alignment of the engineer structure, used to calculate the interaction entity's dimensions.
-     * @return A new Interaction entity representing the engineer structure
+     * Creates an interaction entity enclosing the displayed block's collision shape, or the default pressure plate shape.
+     * Interaction entities have a square horizontal footprint, so rotated shapes may have extra space.
      */
-    public Interaction createInteractionEntity(@NotNull Location location, Quaternionf alignBase) {
-        final var world = this.display.getWorld();
+    private Interaction createInteractionEntity(@NotNull Location location, BoundingBox bounds) {
+        final var spawnLocation = location.clone().add(bounds.getCenterX(), bounds.getMinY(), bounds.getCenterZ());
+        return display.getWorld().spawn(spawnLocation, Interaction.class, interaction -> {
+            interaction.setInteractionWidth((float) Math.max(bounds.getWidthX(), bounds.getWidthZ()));
+            interaction.setInteractionHeight((float) bounds.getHeight());
+            interaction.setResponsive(true);
+            PersistentData.setProperty(interaction, PersistentDataKey.HIT,1, null);
+        });
+    }
 
-        // Half-extents of a 1x1x1 block are 0.5 along each local axis
-        final var xAxis = new Vector3f(0.5f, 0f, 0f).rotate(alignBase);
-        final var yAxis = new Vector3f(0f, 0.5f, 0f).rotate(alignBase);
-        final var zAxis = new Vector3f(0f, 0f, 0.5f).rotate(alignBase);
+    private static BoundingBox calculateInteractionBounds(BlockData blockData, Location location, Quaternionf alignBase) {
+        final BoundingBox localBounds;
+        if (Tag.PRESSURE_PLATES.isTagged(blockData.getMaterial())) {
+            localBounds = new BoundingBox(1d / 16, 0, 1d / 16, 15d / 16, 1d / 16, 15d / 16);
+        } else {
+            final var boxes = blockData.getCollisionShape(location).getBoundingBoxes().iterator();
+            if (!boxes.hasNext()) {
+                throw new IllegalArgumentException("Block has no collision shape: " + blockData.getAsString());
+            }
+            localBounds = boxes.next().clone();
+            boxes.forEachRemaining(localBounds::union);
+        }
+        return calculateInteractionBounds(localBounds, alignBase);
+    }
+
+    static BoundingBox calculateInteractionBounds(BoundingBox localBounds, Quaternionf alignBase) {
+        final var xAxis = new Vector3f((float) localBounds.getWidthX() / 2f, 0f, 0f).rotate(alignBase);
+        final var yAxis = new Vector3f(0f, (float) localBounds.getHeight() / 2f, 0f).rotate(alignBase);
+        final var zAxis = new Vector3f(0f, 0f, (float) localBounds.getWidthZ() / 2f).rotate(alignBase);
+        final var center = new Vector3f((float) localBounds.getCenterX() - 0.5f,
+                (float) localBounds.getCenterY() - 0.5f, (float) localBounds.getCenterZ() - 0.5f)
+                .rotate(alignBase).add(0.5f, 0.5f, 0.5f);
 
         float halfX = Math.abs(xAxis.x) + Math.abs(yAxis.x) + Math.abs(zAxis.x);
         float halfY = Math.abs(xAxis.y) + Math.abs(yAxis.y) + Math.abs(zAxis.y);
         float halfZ = Math.abs(xAxis.z) + Math.abs(yAxis.z) + Math.abs(zAxis.z);
-
-        float width = Math.max(halfX * 2f, halfZ * 2f);
-        float height = Math.max(0.1f, halfY * 2f);
-
-        // Interaction entity origin is at the bottom-center of its cylinder
-        final var spawnLocation = location.clone().add(0.5, 0, 0.5);
-        return display.getWorld().spawn(spawnLocation, Interaction.class, interaction -> {
-            interaction.setInteractionWidth(width);
-            interaction.setInteractionHeight(height);
-            interaction.setResponsive(true);
-            PersistentData.setProperty(interaction, PersistentDataKey.HIT,1, null);
-        });
+        return new BoundingBox(center.x - halfX, center.y - halfY, center.z - halfZ,
+                center.x + halfX, center.y + halfY, center.z + halfZ);
     }
 
     /**
