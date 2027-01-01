@@ -176,7 +176,7 @@ public abstract class PauseableTask implements Runnable, Pauseable<PauseableTask
         this.task = null;
 
         this.isPaused = true;
-        return null;
+        return this;
     }
 
     private long getNewRemainingTicks(long remainingTicks, Instant start, Instant end) {

@@ -278,6 +278,7 @@ public enum KitData {
     ENGINEER_MAX_DISPENSERS(1, DataValidatorBuilder.create().integer().min(0).build()),
     ENGINEER_DISPENSER_HP(75, DataValidatorBuilder.create().integer().min(0).build()),
     ENGINEER_DISPENSER_DISPENSE_METAL(10, DataValidatorBuilder.create().integer().min(0).build()),
+    ENGINEER_DISPENSER_DISPENSE_REPAIR_AMOUNT(5, DataValidatorBuilder.create().min(0).build()),
     ENGINEER_DISPENSE_COOLDOWN_REFRESH_PERCENT(20, DataValidatorBuilder.create().range(0, 100).build()),
     ENGINEER_TELEPORTER_LIMIT_RADIUS(3, DataValidatorBuilder.create().min(0).build()),
     ENGINEER_TELEPORTER_ALLOW_ONLY_GROUND_PLACEMENT(true, DataValidatorBuilder.create().bool().build()),

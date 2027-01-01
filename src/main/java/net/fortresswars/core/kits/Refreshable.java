@@ -19,7 +19,8 @@ public interface Refreshable {
     void refresh(int ticks);
 
     /**
-     * Refresh by a certain percentage
+     * Refresh by a certain percentage. This should be based on the total duration of the cooldown,
+     * not the remaining duration.
      * @param percentage to refresh by
      */
     void refresh(double percentage);
