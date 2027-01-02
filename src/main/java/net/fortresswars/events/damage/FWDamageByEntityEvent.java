@@ -43,7 +43,9 @@ public class FWDamageByEntityEvent extends FWDamageEvent {
     public static @Nullable FortressWarsPlayer getPlayerSource(FortressWarsEntity source) {
         if (source instanceof FortressWarsPlayer playerSource) return playerSource;
         if (source instanceof FortressWarsMinion minionSource) return minionSource.getOwner();
-        if (source instanceof EngineerStructure structure) return structure.getOwner();
+        if (source instanceof EngineerStructure structure) {
+            if (structure.getOwner() instanceof FortressWarsPlayer playerSource) return playerSource;
+        }
         return null;
     }
 }
